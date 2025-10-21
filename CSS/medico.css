@@ -1,0 +1,199 @@
+.corpo {
+    background-color: var(--blue-50);
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: auto minmax(500px, 2fr);
+    height: 100%;
+    padding: 1rem;
+}
+
+/*PERFIL*/
+#mostra__perfil__modal,
+.mostra__perfil__modal {
+    display: none;
+}
+
+.perfil {
+    background-color: var(--blue-100);
+    display: grid;
+    justify-content: center;
+    justify-items: center;
+    padding: 1rem;
+    height: 100%;
+    border-radius: 10px;
+    box-shadow: var(--sombra);
+}
+
+.perfil__box {
+    display: grid;
+    justify-items: center;
+    position: relative;
+    height: 8.2rem;
+}
+
+.perfil__img {
+    width: 8rem;
+    height: 8rem;
+    border-radius: 50%;
+    border: 0.5rem solid var(--blue-50);
+}
+
+.perfil__editar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    position: absolute;
+    border: 0.2rem solid var(--blue-50);
+    background-color: var(--blue-50);
+    color: var(--blue-100);
+    bottom: 0;
+    transform: translateX(29px);
+}
+
+#antecedentes__pessoais,
+#antecedentes__familiares,
+#habitos__costumes {
+    display: none;
+}
+
+.antecedentes__pessoais__lista,
+.antecedentes__familiares__lista,
+.habitos__costumes__lista {
+    color: var(--blue-500);
+    max-height: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    transition: max-height 0.3s ease;
+}
+
+#antecedentes__pessoais:checked~.antecedentes__pessoais__lista,
+#antecedentes__familiares:checked~.antecedentes__familiares__lista,
+#habitos__costumes:checked~.habitos__costumes__lista {
+    max-height: 500px;
+}
+
+.perfil>label {
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: var(--blue-500);
+}
+
+.perfil>label:hover {
+    color: var(--blue-900);
+    transition: color 0.3s ease;
+}
+
+.perfil__dados {
+    color: var(--blue-500);
+}
+
+.linha {
+    height: 2px;
+    width: 100%;
+    background-color: var(--blue-500);
+    margin-bottom: 1rem;
+}
+
+/*TABELA*/
+
+.historico {
+    text-transform: capitalize;
+    color: var(--blue-500);
+}
+
+.agendar {
+    text-transform: capitalize;
+    background-color: var(--blue-500);
+    color: var(--blue-50);
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: var(--sombra);
+}
+
+.genciar__tabela {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.agendar:hover {
+    background-color: var(--blue-900);
+    transition: background-color 0.3s ease;
+}
+
+.pesquisa {
+    border: none;
+    border-radius: 5px;
+    padding: 1rem;
+    background-color: var(--blue-100);
+}
+
+.pesquisa__botão {
+    width: 1rem;
+    height: 1rem;
+}
+
+.consultas {
+    text-transform: capitalize;
+}
+
+.consultas>thead {
+    background-color: var(--blue-200);
+    color: var(--blue-500);
+}
+
+.consultas>thead>tr>th,
+.consultas>tbody>tr>td {
+    padding: 1rem;
+}
+
+.consultas>tbody {
+    background-color: var(--blue-100);
+    color: var(--blue-600);
+}
+
+.btn__visualizar {
+    border: 2px solid var(--blue-50);
+    padding: 0.5rem;
+    border-radius: 10px;
+}
+
+.btn__visualizar:hover {
+    border: 2px solid var(--blue-500);
+    color: var(--blue-50);
+    background-color: var(--blue-500);
+    transition-duration: 0.3;
+}
+
+/*MOBILE*/
+
+@media screen and (max-width: 940px) {
+    .perfil {
+        position: fixed;
+        left: 0;
+        transform: translateX(-274px);
+        transition-duration: 0.3s;
+    }
+
+    .mostra__perfil__modal {
+        display: block;
+        position: absolute;
+        right: 0;
+        transform: translate(39px, 10px);
+        background-color: var(--blue-100);
+        padding: 1rem;
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+
+    #mostra__perfil__modal:checked ~ .perfil {
+        left: 1;
+        transform: translateX(0);
+        transition-duration: 0.3s;
+    }
+
+    .historico{
+        text-align: center;
+    }
+}

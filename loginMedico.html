@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidaPlus</title>
+    <link rel="stylesheet" href="CSS/reset.css">
+    <link rel="stylesheet" href="CSS/medico.css">
+    <link rel="stylesheet" href="CSS/modal.css">
+    <script src="JS/modal.js" defer></script>
+    <script src="JS/marcarConsultas.js" defer></script>
+</head>
+
+<body class="corpo">
+    <input type="checkbox" name="mostra__perfil__modal" id="mostra__perfil__modal">
+    <section class="perfil">
+        <label for="mostra__perfil__modal" class="mostra__perfil__modal">+</label>
+        <div class="perfil__box">
+            <img class="perfil__img" src="IMG/avatar.png" alt="foto de perfil">
+            <button class="perfil__editar" id="btn__perfil">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 640 640"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                    <path
+                        d="M416.9 85.2L372 130.1L509.9 268L554.8 223.1C568.4 209.6 576 191.2 576 172C576 152.8 568.4 134.4 554.8 120.9L519.1 85.2C505.6 71.6 487.2 64 468 64C448.8 64 430.4 71.6 416.9 85.2zM338.1 164L122.9 379.1C112.2 389.8 104.4 403.2 100.3 417.8L64.9 545.6C62.6 553.9 64.9 562.9 71.1 569C77.3 575.1 86.2 577.5 94.5 575.2L222.3 539.7C236.9 535.6 250.2 527.9 261 517.1L476 301.9L338.1 164z" />
+                </svg>
+            </button>
+        </div>
+        <dialog id="perfil__modal">
+            <h1>Seu Perfil</h1>
+
+            <legend>Dados base</legend>
+            <input type="text" placeholder="nome">
+            <input type="text" placeholder="sobrenome">
+            <input type="text" placeholder="CPF">
+            <input type="text" placeholder="Idade">
+            <input type="text" placeholder="Altura">
+            <input type="text" placeholder="Peso">
+            <input type="text" placeholder="Tipo sanguíneo">
+
+            <div class="linha"></div>
+
+            <legend>Antecedentes pessoais</legend>
+            <label>
+                <input type="checkbox" name="pessoal" value="diabetes">
+                Diabetes
+            </label>
+            <label>
+                <input type="checkbox" name="pessoal" value="hipertensao">
+                Hipertensão
+            </label>
+            <label>
+                <input type="checkbox" name="pessoal" value="asma">
+                Asma
+            </label>
+            <label>
+                <input type="checkbox" name="pessoal" value="alergia">
+                Alergias
+            </label>
+
+            <div class="linha"></div>
+
+            <legend>Antecedentes familiares</legend>
+            <label>
+                <input type="checkbox" name="familiares" value="cancer">
+                Câncer
+            </label>
+            <label>
+                <input type="checkbox" name="familiares" value="diabetes">
+                Diabetes
+            </label>
+            <label>
+                <input type="checkbox" name="familiares" value="doenca_cardiaca">
+                Doença cardíaca
+            </label>
+            <label>
+                <input type="checkbox" name="familiares" value="avc">
+                AVC (derrame)
+            </label>
+
+            <div class="linha"></div>
+
+            <legend>Hábitos e costumes</legend>
+            <label>
+                <input type="checkbox" name="habitos" value="fumante">
+                Fumante
+            </label>
+            <label>
+                <input type="checkbox" name="habitos" value="alcool">
+                Consumo de álcool
+            </label>
+            <label>
+                <input type="checkbox" name="habitos" value="atividade_fisica">
+                Atividade física regular
+            </label>
+            <label>
+                <input type="checkbox" name="habitos" value="alimentacao_saudavel">
+                Alimentação saudável
+            </label>
+            <div class="linha"></div>
+            <button class="agendar">atualizar</button>
+        </dialog>
+        <ul class="perfil__dados">
+            <li>idade | 24 anos</li>
+            <li>altura | 1.72m</li>
+            <li>peso | 85kg</li>
+            <li>tipo sanguineo | A+</li>
+        </ul>
+        <input type="checkbox" name="antecedentes__pessoais" id="antecedentes__pessoais">
+        <label for="antecedentes__pessoais">antecedentes pessoais</label>
+        <ul class="antecedentes__pessoais__lista">
+            <li>diabetes</li>
+            <li>problema cardiaco</li>
+            <li>hipertenção arterial</li>
+        </ul>
+        <div class="linha"></div>
+        <input type="checkbox" name="antecedentes__familiares" id="antecedentes__familiares">
+        <label for="antecedentes__familiares">antecedentes familiares</label>
+        <ul class="antecedentes__familiares__lista">
+            <li>diabetes</li>
+            <li>problema cardiaco</li>
+            <li>hipertenção arterial</li>
+        </ul>
+        <div class="linha"></div>
+        <input type="checkbox" name="habitos__costumes" id="habitos__costumes">
+        <label for="habitos__costumes">habitoss e costumes</label>
+        <ul class="habitos__costumes__lista">
+            <li>diabetes</li>
+            <li>problema cardiaco</li>
+            <li>hipertenção arterial</li>
+        </ul>
+        <div class="linha"></div>
+    </section>
+    <section>
+        <h1 class="historico">historico de consultas</h1>
+        <div class="genciar__tabela">
+            <button class="agendar" id="btn__agendar">agendar consulta</button>
+            <dialog id="modal__agendar">
+                <h1>agendar um novo atendimento</h1>
+                <legend>tipo de consulta</legend>
+                <select id="tipoConsulta" name="tipoConsulta">
+                    <option value="avaliacao-geral">Avaliação Geral</option>
+                    <option value="check-up">Check-up Clínico</option>
+                    <option value="hipertensao">Consulta para Hipertensão</option>
+                    <option value="diabetes">Consulta para Diabetes</option>
+                    <option value="dores-corporais">Avaliação de Dores Corporais</option>
+                    <option value="problemas-gastrointestinais">Problemas Gastrointestinais</option>
+                    <option value="problemas-respiratorios">Problemas Respiratórios</option>
+                    <option value="alergias">Consulta para Alergias</option>
+                    <option value="doencas-infecciosas">Doenças Infecciosas</option>
+                    <option value="avaliacao-laboratorial">Avaliação de Exames Laboratoriais</option>
+                    <option value="saude-da-mulher">Saúde da Mulher</option>
+                    <option value="saude-do-homem">Saúde do Homem</option>
+                    <option value="saude-do-idoso">Saúde do Idoso</option>
+                    <option value="saude-da-crianca">Saúde da Criança</option>
+                    <option value="acompanhamento-clinico">Acompanhamento Clínico</option>
+                    <option value="consulta-preventiva">Consulta Preventiva</option>
+                    <option value="doencas-cronicas">Gerenciamento de Doenças Crônicas</option>
+                    <option value="atestado-medico">Emissão de Atestado Médico</option>
+                    <option value="avaliacao-psicossocial">Avaliação Psicossocial</option>
+                    <option value="encaminhamento-especialista">Encaminhamento para Especialistas</option>
+                </select>
+                <legend>data da consulta</legend>
+                <input type="date" name="dtConsulta" id="dtConsulta">
+                <legend>descreva como você se sente</legend>
+                <textarea name="" id="" cols="30"></textarea>
+                <div class="linha"></div>
+                <button class="agendar" id="agendar">solicitar</button>
+            </dialog>
+            <div>
+                <input class="pesquisa" type="text">
+                <button class="pesquisa__botão"><svg xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 640 640"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                        <path
+                            d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" />
+                    </svg></button>
+            </div>
+        </div>
+        <table class="consultas">
+            <thead>
+                <tr>
+                    <th>data da solicitação</th>
+                    <th>tipo de consulta</th>
+                    <th>tecnico responsavel</th>
+                    <th>data da consulta</th>
+                    <th>staus da consulta</th>
+                </tr>
+            </thead>
+            <tbody id="consultaAgendada">
+                <tr>
+                    <td>06/10/2025</td>
+                    <td>cardiologista</td>
+                    <td>dr. fulano</td>
+                    <td>12/11//2025</td>
+                    <td>consulta não realizada</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</body>
+
+</html>
